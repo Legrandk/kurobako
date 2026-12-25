@@ -27,3 +27,22 @@ services:
           create_host_path: false
     stdin_open: true
     tty: true
+
+  ocf:
+    profiles: [tools]
+    build:
+      context: ./tools/open-camera-firmware
+    image: kurobako-ocf:local
+    user: "1000:1000"
+    working_dir: /tmp
+    read_only: true
+    network_mode: none
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    pids_limit: 64
+    mem_limit: 512m
+    # T2.1: deliberately no host mounts or physical devices.

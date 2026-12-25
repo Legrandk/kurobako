@@ -21,3 +21,13 @@ __pycache__/
 *.img
 *.hex
 *.fw
+
+# Private experiment outputs (all formats)
+/workspace/
+*.elf
+*.raw
+*.dylib
+*.so
+*.zip
+*.tar
+*.gz
