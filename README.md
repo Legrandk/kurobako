@@ -99,6 +99,12 @@ docker compose build
 docker compose run --rm dev
 ```
 
+### Local experiments
+
+See [the simplified research workflow](research/workflow.md) for a single-command
+local extraction and baseline emulation experiment. It does not create an update image
+or require a physical device.
+
 ### Environment isolation
 
 The research environment is designed around the following restrictions:

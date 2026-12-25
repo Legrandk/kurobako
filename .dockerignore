@@ -6,3 +6,4 @@
 !tests/test_firmware_inventory.py
 !scripts/
 !scripts/firmware_inventory.py
+!scripts/analyze_components.py

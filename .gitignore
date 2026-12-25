@@ -21,3 +21,9 @@ __pycache__/
 *.img
 *.hex
 *.fw
+
+# All experiment results, irrespective of file format.
+/workspace/
+*.elf
+*.raw
+*.emusnap
