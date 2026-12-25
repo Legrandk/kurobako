@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!tests/
+!tests/smoke_test.py
+
+!tests/test_firmware_inventory.py
+!scripts/
+!scripts/firmware_inventory.py

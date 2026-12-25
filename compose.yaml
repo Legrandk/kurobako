@@ -1,0 +1,29 @@
+services:
+  dev:
+    build:
+      context: .
+    image: kurobako-dev:local
+    user: "${KUROBAKO_UID:-1000}:${KUROBAKO_GID:-1000}"
+    working_dir: /workspace
+    read_only: true
+    network_mode: none
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:mode=1777
+    volumes:
+      - type: bind
+        source: ./firmware
+        target: /firmware
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./workspace
+        target: /workspace
+        bind:
+          create_host_path: false
+    stdin_open: true
+    tty: true

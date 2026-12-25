@@ -1,0 +1,23 @@
+# Local environment and generated data
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Local proprietary firmware (all contents, regardless of extension)
+/firmware/
+
+# Proprietary firmware and binary dumps
+*.DAT
+*.dat
+*.BIN
+*.bin
+*.rom
+*.ROM
+*.dump
+*.dmp
+*.img
+*.hex
+*.fw
