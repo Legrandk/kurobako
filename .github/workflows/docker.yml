@@ -16,6 +16,7 @@ jobs:
       - name: Synthetic workflow tests
         run: |
           python3 tools/lab/test_lab.py
+          python3 tools/lab/test_startup_compare.py
           python3 tests/test_analyze_components.py
       - name: Check shell syntax
         run: sh -n scripts/run_lab.sh

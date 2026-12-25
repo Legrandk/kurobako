@@ -4,8 +4,8 @@ set -eu
 umask 077
 cd "$(dirname "$0")/.."
 root="$(pwd -P)"
-if [ "$#" -gt 1 ]; then
-    echo "Usage: sh scripts/run_lab.sh [input-filename]" >&2
+if [ "$#" -gt 2 ] || { [ "$#" -eq 2 ] && [ "$1" != "--compare" ]; }; then
+    echo "Usage: sh scripts/run_lab.sh [input-filename] | --compare RUN_DIRECTORY" >&2
     exit 2
 fi
 if [ ! -d firmware ] || [ -L firmware ] || [ ! -d workspace ] || [ -L workspace ]; then

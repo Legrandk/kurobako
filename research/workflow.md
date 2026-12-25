@@ -67,3 +67,12 @@ Replace RUN_DIRECTORY with the local run directory basename. This generates
 an exclusive private mapping-evidence.json report. Header-derived ranges and
 raw marker candidates are not a validated application startup plan. Overlapping
 units remain separate and missing bytes are not fabricated.
+
+## Compare startup candidates with the reference catalog
+
+After collecting mapping evidence, run `sh scripts/run_lab.sh --compare RUN_DIRECTORY`.
+The existing lab checks candidate hashes against published raw-image digests
+and tests relative file offsets. Only exact byte matches count as corroboration;
+no addresses or startup state are copied into an executable plan. The private
+`startup-comparison.json` report distinguishes matching bytes from unverified
+layout hypotheses.

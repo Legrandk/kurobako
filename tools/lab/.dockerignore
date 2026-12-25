@@ -2,3 +2,5 @@
 !Dockerfile
 !lab.py
 !test_lab.py
+!startup_compare.py
+!test_startup_compare.py

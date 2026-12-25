@@ -44,7 +44,7 @@ COPY --from=upstream /reference/catalog/firmware /opt/reference/firmware
 COPY --from=upstream /reference/catalog/bodies /opt/reference/bodies
 COPY --from=upstream /reference/LICENSE /opt/reference/LICENSE
 COPY --from=upstream /emulator /opt/emulator
-COPY lab.py test_lab.py /opt/lab/
+COPY lab.py test_lab.py startup_compare.py test_startup_compare.py /opt/lab/
 
 USER 1000:1000
 WORKDIR /workspace

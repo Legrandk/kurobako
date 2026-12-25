@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from startup_compare import run_comparison
 
 INPUTS = Path("/firmware")
 OUTPUTS = Path("/workspace")
@@ -148,8 +149,15 @@ def experiment(filename=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("filename", nargs="?")
+    parser.add_argument("--compare", metavar="RUN_DIRECTORY")
     args = parser.parse_args()
     try:
+        if args.compare:
+            if args.filename:
+                parser.error("--compare cannot be combined with a filename")
+            sandbox()
+            os.umask(0o077)
+            return run_comparison(INPUTS, OUTPUTS, CATALOG, args.compare)
         return experiment(args.filename)
     except (ValueError, RuntimeError, OSError) as exc:
         print(f"Stopped: {exc}")
