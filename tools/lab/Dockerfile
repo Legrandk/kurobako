@@ -17,7 +17,7 @@ RUN git init /ocf && git -C /ocf remote add origin https://github.com/iampaulc/o
 RUN GIT_LFS_SKIP_SMUDGE=1 git init /reference \
     && git -C /reference remote add origin https://github.com/openfugaku/openfugaku-tools.git \
     && git -C /reference fetch --depth=1 origin "$EMULATOR_REV" \
-    && git -C /reference checkout --detach FETCH_HEAD -- catalog/firmware catalog/bodies LICENSE \
+    && GIT_LFS_SKIP_SMUDGE=1 git -C /reference checkout FETCH_HEAD -- catalog/firmware catalog/bodies LICENSE \
     && test "$(git -C /reference rev-parse FETCH_HEAD)" = "$EMULATOR_REV"
 
 RUN curl -fsSL --retry 3 \

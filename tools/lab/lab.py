@@ -94,6 +94,7 @@ def run_command(args, log, timeout):
 def experiment(filename=None):
     sandbox()
     source, record, original_sha = select_input(INPUTS, CATALOG, filename)
+    os.umask(0o077)
     out = Path(tempfile.mkdtemp(prefix="run-", dir=OUTPUTS))
     report = {"input": source.name, "sha256": original_sha, "catalog": record["id"],
               "stages": {}, "physical_device_testing": "not permitted",
@@ -108,6 +109,7 @@ def experiment(filename=None):
                                               str(out / "extracted")],
                                              out / "extract.log", 300)
             files = sorted((out / "extracted").glob("*.bin"))
+            files = [p for p in files if p.is_file() and not p.is_symlink()]
             stages["extract"]["binary_count"] = len(files)
             stages["extract"]["components"] = [
                 {"file": p.name, "size": p.stat().st_size, "sha256": digest(p)}
@@ -125,7 +127,7 @@ def experiment(filename=None):
              "--screenshot", str(screenshot)], out / "baseline.log", 180)
         # A screenshot and a successful exit are evidence to review, not proof
         # of a functional camera or safe deployment.
-        stages["baseline"]["screenshot"] = screenshot.is_file() and screenshot.stat().st_size > 8
+        stages["baseline"]["screenshot"] = screenshot.is_file() and not screenshot.is_symlink() and screenshot.stat().st_size > 8
         report["baseline_review"] = (
             "manual review required" if stages["baseline"]["exit_code"] == 0
             and stages["baseline"]["screenshot"] else "not established")
