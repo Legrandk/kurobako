@@ -27,3 +27,11 @@ services:
           create_host_path: false
     stdin_open: true
     tty: true
+
+  lab:
+    profiles: [lab]
+    build:
+      context: ./tools/lab
+    image: kurobako-lab:local
+    # Runtime is deliberately launched by scripts/run_lab.sh, which supplies
+    # an explicit verified syscall profile and only the two research mounts.

@@ -1,0 +1,29 @@
+name: Research environment
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthetic workflow tests
+        run: python3 tools/lab/test_lab.py
+      - name: Check shell syntax
+        run: sh -n scripts/run_lab.sh
+      - name: Development image
+        run: docker compose build dev
+      - name: Check environment
+        run: docker compose run --rm -T dev python /opt/kurobako/tests/smoke_test.py
+      - name: Inventory tests
+        run: docker compose run --rm -T dev python /opt/kurobako/tests/test_firmware_inventory.py
+      - name: Build lab image
+        run: docker compose --profile lab build lab
+      - name: Check upstream executables without private inputs
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true --entrypoint node kurobako-lab:local /opt/ocf/open-camera-firmware.mjs --help
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true --entrypoint /opt/emulator/bin/fujimod-emulator kurobako-lab:local --help
