@@ -1,0 +1,35 @@
+name: Research environment
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check repository policy
+        run: python3 scripts/check_repository.py
+      - name: Build development environment
+        run: docker compose build dev
+      - name: Validate isolation
+        run: docker compose run --rm -T dev python /opt/kurobako/tests/smoke_test.py
+      - name: Validate inventory on synthetic inputs
+        run: docker compose run --rm -T dev python /opt/kurobako/tests/test_firmware_inventory.py
+      - name: Build isolated tool image
+        run: docker compose --profile tools build ocf
+      - name: Validate tool startup
+        run: docker compose --profile tools run --rm -T ocf --help
+      - name: Reject processing commands
+        run: |
+          set +e
+          docker compose --profile tools run --rm -T ocf info
+          code=$?
+          set -e
+          test "$code" -eq 2
