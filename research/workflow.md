@@ -52,3 +52,18 @@ patches, generated update images or physical deployment commands are provided.
 All reports, logs, screenshots and extracted components stay in the ignored
 workspace. Review staged content before pushing; ignore rules are not a
 guarantee against accidental disclosure.
+
+## Inspect extracted mappings
+
+After extraction, the development image can inspect a previous run without
+rebuilding the upstream tools or re-extracting data:
+
+```sh
+docker compose build dev
+docker compose run --rm -T dev python /opt/kurobako/scripts/analyze_components.py RUN_DIRECTORY
+```
+
+Replace RUN_DIRECTORY with the local run directory basename. This generates
+an exclusive private mapping-evidence.json report. Header-derived ranges and
+raw marker candidates are not a validated application startup plan. Overlapping
+units remain separate and missing bytes are not fabricated.

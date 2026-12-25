@@ -12,6 +12,8 @@ RUN groupadd --gid 1000 kurobako \
 COPY tests/smoke_test.py tests/test_firmware_inventory.py /opt/kurobako/tests/
 COPY scripts/firmware_inventory.py /opt/kurobako/scripts/
 
+COPY scripts/analyze_components.py /opt/kurobako/scripts/
+
 USER kurobako
 WORKDIR /workspace
 CMD ["/bin/bash"]
